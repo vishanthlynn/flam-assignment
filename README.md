@@ -2,6 +2,16 @@
 
 CLI-based background job queue for the Flam Backend Developer internship assignment.
 
+---
+
+## Demo video (submission)
+
+**[Watch the CLI demo recording on Google Drive](https://drive.google.com/file/d/15n1O_LgaMhu2WaCGVyGn28uYpvqKqpUs/view?usp=sharing)**
+
+Direct link: `https://drive.google.com/file/d/15n1O_LgaMhu2WaCGVyGn28uYpvqKqpUs/view?usp=sharing`
+
+---
+
 **Repository:** https://github.com/vishanthlynn/flam-assignment
 
 ## Requirements
@@ -49,7 +59,7 @@ queuectl config set backoff-base 2
 - **Crash recovery:** Processing jobs carry a lease (`lease_until`). A reaper resets expired leases back to `pending` (see `DECISIONS.md`).
 - **Stop:** `worker stop` writes a stop flag and sends `SIGTERM` to the supervisor PID recorded in `workers.json`.
 
-## Demo
+## Demo (run locally)
 
 ```bash
 npm run demo
@@ -72,10 +82,6 @@ This script checks:
 5. Jobs persist across worker restart (same data directory)
 
 Design trade-offs and required decision questions are answered in `DECISIONS.md`.
-
-## Demo video
-
-**Demo recording:** _(add link here after you record — e.g. screen capture of `npm run demo` and/or `npm run test:scenarios`)_
 
 ## License
 
