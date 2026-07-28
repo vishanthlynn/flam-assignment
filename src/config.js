@@ -3,7 +3,7 @@ export const DEFAULT_BACKOFF_BASE = 2;
 export const DEFAULT_LEASE_SECONDS = 30;
 export const DEFAULT_REAPER_INTERVAL_MS = 5000;
 
-export const CONFIG_MAX_RETRIES = "max_retries";
+export const CONFIG_MAX_RETRIES = "max-retries";
 export const CONFIG_BACKOFF_BASE = "backoff-base";
 
 export function normalizeConfigKey(key) {

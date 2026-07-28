@@ -2,14 +2,18 @@
 
 CLI-based background job queue for the Flam Backend Developer internship assignment.
 
+**Repository:** https://github.com/vishanthlynn/flam-assignment
+
 ## Requirements
 
 - Node.js 18+
-- Bash (for demo/test scripts)
+- Bash (for demo and scenario scripts)
 
 ## Setup
 
 ```bash
+git clone https://github.com/vishanthlynn/flam-assignment.git
+cd flam-assignment
 npm install
 npm link   # optional: install `queuectl` globally
 # or run via:
@@ -22,6 +26,8 @@ Use an isolated data directory during tests:
 export QUEUECTL_DATA_DIR="$(pwd)/.queuectl-test"
 ```
 
+Default data location (when `QUEUECTL_DATA_DIR` is unset): `~/.queuectl/`.
+
 ## Usage
 
 ```bash
@@ -32,7 +38,7 @@ queuectl status
 queuectl list --state pending --json
 queuectl dlq list
 queuectl dlq retry job1
-queuectl config set max_retries 3
+queuectl config set max-retries 3
 queuectl config set backoff-base 2
 ```
 
@@ -51,13 +57,25 @@ npm run demo
 
 ## Testing
 
+Verify assignment scenarios locally before the live interview:
+
 ```bash
 npm run test:scenarios
 ```
 
+This script checks:
+
+1. Basic job completion  
+2. Retry with exponential backoff and DLQ (`dead`)  
+3. Concurrent workers — each job runs exactly once  
+4. SIGKILL mid-job — recovery to completed, nothing stuck in `processing`  
+5. Jobs persist across worker restart (same data directory)
+
+Design trade-offs and required decision questions are answered in `DECISIONS.md`.
+
 ## Demo video
 
-Record a short screen capture of `npm run demo` and add the link here before submission.
+**Demo recording:** _(add link here after you record — e.g. screen capture of `npm run demo` and/or `npm run test:scenarios`)_
 
 ## License
 

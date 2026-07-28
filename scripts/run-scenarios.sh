@@ -31,7 +31,7 @@ echo "$C" | grep -q s1 && pass "basic completion" || fail "basic completion"
 
 # 2 Retry & DLQ
 fresh
-"${QCTL[@]}" config set max_retries 2
+"${QCTL[@]}" config set max-retries 2
 "${QCTL[@]}" config set backoff-base 2
 "${QCTL[@]}" enqueue '{"id":"s2","command":"false"}'
 "${QCTL[@]}" worker start --count 1 &

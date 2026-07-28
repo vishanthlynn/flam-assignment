@@ -6,10 +6,12 @@ Design notes for QueueCTL (Node.js + SQLite).
 
 **Mechanism:** SQLite transaction with `BEGIN IMMEDIATE` semantics via `better-sqlite3`'s `db.transaction()` wrapper, which acquires a reserved lock before the claim `UPDATE`.
 
-**Exact code:** `src/storage.js`, method `claimNextJob`:
+**Exact code:** `src/storage.js`, method `_claimNextJobOnce` (called from `claimNextJob`):
 
 1. Select the oldest runnable job (`pending`, or `failed` with `next_run_at <= now`).
-2. `UPDATE ... WHERE id = ? AND state` still matches — only one concurrent worker succeeds (`changes === 1`).
+2. `UPDATE ... WHERE id = ? AND state` still matches — only one concurrent worker succeeds (`updated.changes !== 1` → claim aborted).
+
+The conditional `UPDATE` is the line that prevents double execution: if two workers read the same candidate, only one `UPDATE` succeeds.
 
 SQLite serializes writers; two worker processes cannot both update the same row successfully. WAL mode allows concurrent readers while one writer claims.
 

@@ -14,7 +14,7 @@ echo
 echo "--- Enqueue jobs ---"
 "${QCTL[@]}" enqueue '{"id":"hello","command":"echo hello-from-queuectl"}'
 "${QCTL[@]}" enqueue '{"id":"fail-once","command":"bash -c \"exit 1\""}'
-"${QCTL[@]}" config set max_retries 2
+"${QCTL[@]}" config set max-retries 2
 "${QCTL[@]}" config set backoff-base 2
 
 echo
