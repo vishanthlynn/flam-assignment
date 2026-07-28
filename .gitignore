@@ -3,3 +3,5 @@ node_modules/
 *.db-*
 .DS_Store
 .queuectl-test/
+.queuectl-demo/
+.queuectl-scenarios/
